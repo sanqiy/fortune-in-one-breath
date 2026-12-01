@@ -23,6 +23,8 @@ const FORTUNE =
 // not only white space. Only a valid entry goes before the judge; an
 // invalid one is listed with 0 and no rate, and takes no prize. Refuse to
 // write anything that would fail the gate instead of shipping it.
+// A second guard: a fortune is one sentence on one slip, so it must hold
+// no newline — a line that wraps would read as two fortunes, not one.
 function validate(line: string): void {
   const chars = [...line].length;
   if (chars < 1 || chars > 80) {
@@ -30,6 +32,9 @@ function validate(line: string): void {
   }
   if (line.trim().length === 0) {
     throw new Error("Fortune must not be only white space.");
+  }
+  if (/[\r\n]/.test(line)) {
+    throw new Error("Fortune must be a single line with no newline.");
   }
 }
 
